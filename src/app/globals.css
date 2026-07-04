@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030a16;
+  --foreground: #f8fafc;
+  --card: #0b1528;
+  --card-hover: #12203c;
+  --border: #162b48;
+  --border-glow: #1d3e6b;
+  --cyan: #00f0ff;
+  --cyan-glow: rgba(0, 240, 255, 0.12);
+  --violet: #8b5cf6;
+  --magenta: #ba1187;
+  --yono-pink: #ec4899;
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-border: var(--border);
+  --color-border-glow: var(--border-glow);
+  --color-cyan: var(--cyan);
+  --color-cyan-glow: var(--cyan-glow);
+  --color-violet: var(--violet);
+  --color-magenta: var(--magenta);
+  --color-yono-pink: var(--yono-pink);
+  
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+}
+
+/* YONO Brand Gradient Utilities */
+.yono-gradient {
+  background: linear-gradient(135deg, #0b1a30 0%, #1e1145 50%, #ba1187 100%);
+}
+
+.glow-card {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.glow-card:hover {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+  border-color: var(--cyan);
+}
+
+.glow-cyan-text {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* Pulse Glow Keyframe */
+@keyframes pulse-cyan {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.pulse-glow {
+  animation: pulse-cyan 2s infinite;
+}
+
+/* Scroll Lock */
+.scroll-lock {
+  overflow: hidden;
 }

@@ -1,65 +1,122 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState, useEffect } from "react";
+import TwinCreation from "@/components/TwinCreation";
+import Dashboard from "@/components/Dashboard";
+import DemoControl from "@/components/DemoControl";
+import { RefreshCw } from "lucide-react";
 
 export default function Home() {
+  const [dbData, setDbData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [showOnboarding, setShowOnboarding] = useState(false);
+
+  // 1. Fetch current database state from API
+  const fetchDbState = async () => {
+    try {
+      const res = await fetch("/api/db");
+      const result = await res.json();
+      if (result.success) {
+        setDbData(result.data);
+        
+        // Decide whether to show onboarding
+        // If goals are empty, or if we haven't set onboarded flag in localStorage
+        const onboardedFlag = localStorage.getItem("dreamtwin_onboarded");
+        
+        if (!onboardedFlag || result.data.goals.length === 0) {
+          setShowOnboarding(true);
+        } else {
+          setShowOnboarding(false);
+        }
+      } else {
+        console.error("Failed to load db status:", result.error);
+      }
+    } catch (e) {
+      console.error("API error loading DB:", e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDbState();
+  }, []);
+
+  // 2. Onboarding complete callback
+  const handleOnboardingComplete = async (parsedGoal: any) => {
+    // Set onboarding flag in localStorage
+    localStorage.setItem("dreamtwin_onboarded", "true");
+    setLoading(true);
+    // Reload state which will now have the new goal and recommendations
+    await fetchDbState();
+  };
+
+  // 3. Floating Reset Complete Callback
+  const handleResetComplete = async () => {
+    // Clear onboarding flag to let them run the full demo again
+    localStorage.removeItem("dreamtwin_onboarded");
+    setLoading(true);
+    await fetchDbState();
+  };
+
+  // 4. Simulate Expense Callback
+  const handleSimulateExpense = async (description: string, amount: number, category: string) => {
+    setLoading(true);
+    try {
+      const response = await fetch("/api/db", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "add_transaction",
+          description,
+          amount,
+          category
+        })
+      });
+      const result = await response.json();
+      if (result.success) {
+        setDbData(result.data);
+      } else {
+        alert("Failed to inject transaction: " + result.error);
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Error adding transaction.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#030a16] flex flex-col justify-center items-center text-white">
+        <div className="flex flex-col items-center gap-4">
+          <RefreshCw className="w-8 h-8 text-cyan animate-spin" />
+          <p className="text-xs text-slate-400 font-mono tracking-widest uppercase">Loading DreamTwin Core...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-[#030a16] text-white selection:bg-cyan/30">
+      {showOnboarding ? (
+        <TwinCreation onComplete={handleOnboardingComplete} />
+      ) : (
+        dbData && (
+          <Dashboard
+            data={dbData}
+            onRefresh={fetchDbState}
+            onSimulateExpense={handleSimulateExpense}
+          />
+        )
+      )}
+
+      {/* Floating Demo Actions */}
+      <DemoControl
+        onResetComplete={handleResetComplete}
+        onSimulateExpense={handleSimulateExpense}
+      />
     </div>
   );
 }

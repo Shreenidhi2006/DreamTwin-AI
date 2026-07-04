@@ -1,0 +1,2343 @@
+{
+  "users": [
+    {
+      "id": "user_rajesh",
+      "name": "Rajesh Kumar",
+      "email": "rajesh.kumar@yono.sbi",
+      "role": "customer",
+      "creditScore": 780,
+      "savingsBalance": 620000
+    }
+  ],
+  "financialTwin": [
+    {
+      "userId": "user_rajesh",
+      "averageIncome": 150000,
+      "averageExpenses": 85000,
+      "savingsRate": 43.3,
+      "emergencyFundMonths": 7.29,
+      "debtToIncome": 10,
+      "financialHealthScore": 88,
+      "lastUpdated": "2026-07-04"
+    }
+  ],
+  "goals": [
+    {
+      "id": "goal_home",
+      "userId": "user_rajesh",
+      "title": "Buy 2BHK Flat in Pune",
+      "targetAmount": 6000000,
+      "timeframeMonths": 60,
+      "category": "home",
+      "status": "active",
+      "currentAmount": 800000
+    },
+    {
+      "id": "goal_retirement",
+      "userId": "user_rajesh",
+      "title": "Retirement Corpus",
+      "targetAmount": 20000000,
+      "timeframeMonths": 240,
+      "category": "retirement",
+      "status": "active",
+      "currentAmount": 150000
+    },
+    {
+      "title": "Home Goal: 60 Lakh in 5 Yrs",
+      "targetAmount": 6000000,
+      "timeframeMonths": 60,
+      "category": "home",
+      "status": "active",
+      "currentAmount": 0,
+      "id": "goal_1783179263419",
+      "userId": "user_rajesh"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_user_rajesh_salary_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2024_08",
+      "userId": "user_rajesh",
+      "date": "2024-08-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2024_09",
+      "userId": "user_rajesh",
+      "date": "2024-09-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2024_10",
+      "userId": "user_rajesh",
+      "date": "2024-10-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2024_11",
+      "userId": "user_rajesh",
+      "date": "2024-11-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2024_12",
+      "userId": "user_rajesh",
+      "date": "2024-12-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2024_01",
+      "userId": "user_rajesh",
+      "date": "2024-01-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_02",
+      "userId": "user_rajesh",
+      "date": "2025-02-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_03",
+      "userId": "user_rajesh",
+      "date": "2025-03-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_04",
+      "userId": "user_rajesh",
+      "date": "2025-04-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_05",
+      "userId": "user_rajesh",
+      "date": "2025-05-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_06",
+      "userId": "user_rajesh",
+      "date": "2025-06-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_07",
+      "userId": "user_rajesh",
+      "date": "2025-07-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_08",
+      "userId": "user_rajesh",
+      "date": "2025-08-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_09",
+      "userId": "user_rajesh",
+      "date": "2025-09-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_10",
+      "userId": "user_rajesh",
+      "date": "2025-10-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_11",
+      "userId": "user_rajesh",
+      "date": "2025-11-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_12",
+      "userId": "user_rajesh",
+      "date": "2025-12-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2025_01",
+      "userId": "user_rajesh",
+      "date": "2025-01-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2026_02",
+      "userId": "user_rajesh",
+      "date": "2026-02-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2026_03",
+      "userId": "user_rajesh",
+      "date": "2026-03-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2026_04",
+      "userId": "user_rajesh",
+      "date": "2026-04-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2026_05",
+      "userId": "user_rajesh",
+      "date": "2026-05-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2026_06",
+      "userId": "user_rajesh",
+      "date": "2026-06-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_salary_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-01",
+      "description": "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      "amount": 150000,
+      "category": "salary",
+      "type": "income"
+    },
+    {
+      "id": "tx_user_rajesh_rent_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-03",
+      "description": "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
+      "amount": 25000,
+      "category": "rent",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_car_loan_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-05",
+      "description": "ACH DEBIT - SBI CAR LOAN EMI",
+      "amount": 15000,
+      "category": "emi",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_utilities_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-10",
+      "description": "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
+      "amount": 8000,
+      "category": "utilities",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_1_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-07",
+      "description": "POS - SMART BAZAAR GROCERIES",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_groceries_2_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-21",
+      "description": "UPI - LOCAL FRESH MART",
+      "amount": 7500,
+      "category": "groceries",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_dining_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-15",
+      "description": "UPI - ZOMATO RESTAURANT PAY",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_shopping_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-25",
+      "description": "POS - LIFESTYLE APPARELS",
+      "amount": 6000,
+      "category": "dining_shopping",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_misc_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-28",
+      "description": "UPI - CAB SERVICE CHARGES",
+      "amount": 5000,
+      "category": "miscellaneous",
+      "type": "expense"
+    },
+    {
+      "id": "tx_user_rajesh_existing_sip_2026_07",
+      "userId": "user_rajesh",
+      "date": "2026-07-08",
+      "description": "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
+      "amount": 5000,
+      "category": "investment",
+      "type": "expense"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec_user_rajesh_home_loan",
+      "userId": "user_rajesh",
+      "type": "home_loan",
+      "title": "SBI MaxGain Home Loan Pre-Approval",
+      "teaser": "Leverage your excellent 780 credit score to unlock SBI's lowest interest rate of 8.5% for your dream home.",
+      "description": "Your financial twin indicates you are fully prepared to purchase your target home. Based on your stable income, low existing debt (DTI: 10%), and pre-accumulated down payment savings, you qualify for an pre-approved SBI MaxGain Home Loan of ₹48,00,000.",
+      "details": {
+        "why": "Your credit profile is extremely strong. You have already saved ₹14,20,000 in combined liquid funds, surpassing the required 20% down payment of ₹12,00,000 for your target home of ₹60,00,000. Additionally, your monthly cash surplus of ₹65,000 can comfortably absorb the proposed EMI of ₹41,656 without straining your living standards.",
+        "whyNow": "Your credit score is currently at 780 (exceeding the 750 prime threshold), which qualifies you for a concessions on interest rate (8.5% p.a.). Your debt-to-income ratio is a low 10%, leaving substantial borrowing headroom before hitting the bank's maximum 40% threshold.",
+        "dataUsed": "Credit Score: 780, Debt-to-Income (DTI): 10%, Accumulated Savings: ₹14,20,000, Target Home Budget: ₹60,00,000, Monthly cash flow surplus: ₹65,000.",
+        "confidenceScore": 92,
+        "confidenceBasis": "Based on 24 months of stable salary credits, low DTI, and meeting the 20% down payment threshold.",
+        "benefits": [
+          "Pre-approved SBI MaxGain Home Loan of ₹48,00,000 at a competitive rate of 8.5% p.a.",
+          "Zero pre-payment penalties and interest savings via MaxGain surplus deposits.",
+          "Build equity in a primary asset and save tax under Section 24(b) and 80C."
+        ],
+        "risks": [
+          "Committing to a monthly EMI of ₹41,656 for 20 years.",
+          "Potential interest rate fluctuations as home loans are linked to repo rate (EBLR)."
+        ],
+        "alternatives": [
+          "Continue renting at current ₹25,000/month and delay purchase for 2 more years to save a 40% down payment (reduces EMI to ₹31,242).",
+          "Opt for a standard SBI Home Loan instead of MaxGain (reduces premium fee, but lacks overdraft interest-saver facility)."
+        ],
+        "actionProposal": {
+          "type": "apply_home_loan",
+          "label": "Apply for SBI MaxGain Home Loan",
+          "parameters": {
+            "propertyBudget": 6000000,
+            "downPayment": 1200000,
+            "loanAmount": 4800000,
+            "tenureMonths": 240,
+            "interestRate": 8.5,
+            "proposedEMI": 41655.52
+          }
+        }
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec_user_rajesh_sip",
+      "userId": "user_rajesh",
+      "type": "sip",
+      "title": "Initiate SBI Wealth Builder SIP",
+      "teaser": "Put your monthly surplus of ₹65,000 to work. A ₹20,000/mo SIP can grow to ₹47,87,627 in 10 years.",
+      "description": "Your digital twin shows a monthly cash surplus of ₹65,000, while your liquid savings account is holding ₹6,20,000 (equivalent to 7.29 months of expenses). Keeping this cash idle in a savings account at 3% p.a. causes loss in purchasing power due to inflation.",
+      "details": {
+        "why": "You have an emergency reserve of ₹6,20,000 which covers 7.29 months of average expenses (well above the safe threshold of 3 months). You also have ₹65,000 in net monthly cash flow surplus, meaning you can easily invest ₹20,000/month in equity mutual funds to beat inflation and achieve your retirement goals.",
+        "whyNow": "Your emergency fund has reached a surplus state (7.29 months vs 3 months required), and you have zero high-interest debt dragging down your cash flow. Starting early compounding maximizes your wealth generation.",
+        "dataUsed": "Monthly Cash Surplus: ₹65,000, Savings Balance: ₹6,20,000, Emergency Buffer: 7.29 months, Inflation Rate: ~5.5%.",
+        "confidenceScore": 95,
+        "confidenceBasis": "Backed by zero high-interest liabilities, verified 6+ months emergency reserve, and >₹15,000 monthly cash surplus.",
+        "benefits": [
+          "Target compounding growth with a projected rate of 12.5% p.a. based on historical large-cap performance.",
+          "Rupee cost averaging mitigates timing risks in volatile equity markets.",
+          "Auto-debit on 5th of every month (day after salary credit) enforces savings discipline."
+        ],
+        "risks": [
+          "Equity mutual funds are subject to market volatility; negative returns are possible in the short term.",
+          "SIP payments must be sustained to yield compounding results."
+        ],
+        "alternatives": [
+          "Invest ₹20,000/month in SBI Tax-Savings FD at 6.5% p.a. (capital guaranteed, lower return, 5-year lock-in).",
+          "Invest ₹20,000/month in Public Provident Fund (PPF) at 7.1% p.a. (tax-free returns, 15-year maturity)."
+        ],
+        "actionProposal": {
+          "type": "setup_sip",
+          "label": "Start SBI Wealth Builder SIP",
+          "parameters": {
+            "fundName": "SBI Bluechip Fund - Direct Growth",
+            "amount": 20000,
+            "frequency": "Monthly",
+            "debitDate": 5,
+            "projectedRate": 12.5,
+            "tenureYears": 10
+          }
+        }
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec_user_rajesh_insurance",
+      "userId": "user_rajesh",
+      "type": "insurance",
+      "title": "SBI Life & Health Protection Plan",
+      "teaser": "Protect your family's future. You have a ₹1,80,00,000 life insurance gap and no individual health cover.",
+      "description": "Your transaction history indicates a critical gap in risk protection. You have no active individual health insurance premiums or term life insurance policies listed. In the event of an emergency, your general savings of ₹6,20,000 could be fully depleted by medical bills, or your family could face financial distress without life cover.",
+      "details": {
+        "why": "With an annual net salary of ₹18,00,000, a minimum of 10x protection (₹1,80,00,000) is required to secure your home loan liabilities (₹60,00,000) and dependents. Simultaneously, relying solely on corporate health cover exposes you to risk if you transition jobs.",
+        "whyNow": "You are currently planning a home purchase of ₹60,00,000. Taking on debt without matching life cover leaves your family vulnerable. Securing a term policy at age 32 keeps your premiums low.",
+        "dataUsed": "Annual Net Salary: ₹18,00,000, Existing Insurance Premium Outflow: ₹0, Home Loan Liabilities Target: ₹60,00,000.",
+        "confidenceScore": 98,
+        "confidenceBasis": "Critical security shortfall. Having zero protection against liabilities is a high-risk financial configuration.",
+        "benefits": [
+          "Get ₹2 Crore term cover via SBI Life eShield Next for approximately ₹15,000/year.",
+          "Get ₹10 Lakhs individual health cover via SBI Aarogya Supreme to shield your emergency fund from medical shocks.",
+          "Tax benefits under Section 80C (for term premium) and Section 80D (for health premium)."
+        ],
+        "risks": [
+          "Annual commitment of approx. ₹27,000 in combined premiums.",
+          "Non-payment of premiums results in policy lapse and loss of coverage."
+        ],
+        "alternatives": [
+          "Enroll in government-sponsored PMJJBY (₹2 Lakhs life cover for ₹436/yr) and PMSBY (₹2 Lakhs accident cover for ₹20/yr) as a primary layer, though coverage is insufficient for your liability profile.",
+          "Self-insure by keeping ₹20 Lakhs idle in fixed deposits (highly inefficient use of capital)."
+        ],
+        "actionProposal": {
+          "type": "purchase_insurance",
+          "label": "Secure Protection Portfolio",
+          "parameters": {
+            "termCover": 20000000,
+            "termAnnualPremium": 15000,
+            "healthCover": 1000000,
+            "healthAnnualPremium": 12000
+          }
+        }
+      },
+      "status": "pending"
+    }
+  ],
+  "approvals": [],
+  "memoryLayer": []
+}

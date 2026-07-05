@@ -51,6 +51,16 @@
       "currentAmount": 0,
       "id": "goal_1783179263419",
       "userId": "user_rajesh"
+    },
+    {
+      "title": "Other Goal: 10 Lakh in 5 Yrs",
+      "targetAmount": 1000000,
+      "timeframeMonths": 60,
+      "category": "other",
+      "status": "active",
+      "currentAmount": 0,
+      "id": "goal_1783258548020",
+      "userId": "user_rajesh"
     }
   ],
   "transactions": [

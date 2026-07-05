@@ -108,111 +108,80 @@ export interface DbSchema {
   memoryLayer: MemoryItem[];
 }
 
-export function generateSeedData(): DbSchema {
-  const userId = "user_rajesh";
-  
-  // 1. User Profile Setup
-  const user: User = {
-    id: userId,
-    name: "Rajesh Kumar",
-    email: "rajesh.kumar@yono.sbi",
-    role: "customer",
-    creditScore: 780, // Verified HL Eligibility Condition: >= 750
-    savingsBalance: 620000 // In savings account
-  };
-
-  // 2. Financial Goals
-  const goals: Goal[] = [
-    {
-      id: "goal_home",
-      userId,
-      title: "Buy 2BHK Flat in Pune",
-      targetAmount: 6000000, // ₹60 Lakhs
-      timeframeMonths: 60, // 5 years
-      category: "home",
-      status: "active",
-      currentAmount: 800000 // Initial accumulated savings allocated to home down payment
-    },
-    {
-      id: "goal_retirement",
-      userId,
-      title: "Retirement Corpus",
-      targetAmount: 20000000, // ₹2 Crore
-      timeframeMonths: 240, // 20 years
-      category: "retirement",
-      status: "active",
-      currentAmount: 150000 // Starting mutual fund investments
-    }
-  ];
-
-  // 3. 24-Month Transaction History Generator
+function generateUserTransactions(userId: string, isAnanya: boolean): Transaction[] {
   const transactions: Transaction[] = [];
   const currentDate = new Date();
-  
-  // Helper to generate monthly entries for 24 months back
+  const monthlySalary = isAnanya ? 80000 : 150000;
+  const rent = isAnanya ? 15000 : 25000;
+  const emi = isAnanya ? 0 : 15000; // Ananya has no EMI, Rajesh has 15000 car EMI
+  const utilities = isAnanya ? 4000 : 8000;
+  const groceries = isAnanya ? 8000 : 15000;
+  const diningShopping = isAnanya ? 6000 : 12000;
+  const misc = isAnanya ? 2000 : 5000;
+  const sip = isAnanya ? 10000 : 5000; 
+
   for (let i = 23; i >= 0; i--) {
     const year = currentDate.getFullYear() - Math.floor((i + currentDate.getMonth()) / 12);
-    // Adjust month correctly
     let monthVal = currentDate.getMonth() - (i % 12);
     if (monthVal < 0) {
       monthVal += 12;
     }
-    
-    // Formatting date string
     const formatMonth = String(monthVal + 1).padStart(2, "0");
     const dateStr = (day: number) => `${year}-${formatMonth}-${String(day).padStart(2, "0")}`;
 
-    // A. Income (Salary credit on 1st) - Stable monthly salary
+    // Income (Salary credit on 1st)
     transactions.push({
       id: `tx_${userId}_salary_${year}_${formatMonth}`,
       userId,
       date: dateStr(1),
-      description: "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
-      amount: 150000,
+      description: isAnanya ? "SBI YONO - SALARY CREDIT / DESIGN CORP" : "SBI YONO - SALARY CREDIT / TECH CORP INDIA",
+      amount: monthlySalary,
       category: "salary",
       type: "income"
     });
 
-    // B. Fixed Expenses (Rent on 3rd)
+    // Rent on 3rd
     transactions.push({
       id: `tx_${userId}_rent_${year}_${formatMonth}`,
       userId,
       date: dateStr(3),
       description: "UPI PAY - HOUSE RENT TRANSFER TO OWNER",
-      amount: 25000,
+      amount: rent,
       category: "rent",
       type: "expense"
     });
 
-    // C. Car Loan EMI on 5th (Existing Debt)
-    transactions.push({
-      id: `tx_${userId}_car_loan_${year}_${formatMonth}`,
-      userId,
-      date: dateStr(5),
-      description: "ACH DEBIT - SBI CAR LOAN EMI",
-      amount: 15000,
-      category: "emi",
-      type: "expense"
-    });
+    // EMI on 5th
+    if (emi > 0) {
+      transactions.push({
+        id: `tx_${userId}_car_loan_${year}_${formatMonth}`,
+        userId,
+        date: dateStr(5),
+        description: "ACH DEBIT - SBI CAR LOAN EMI",
+        amount: emi,
+        category: "emi",
+        type: "expense"
+      });
+    }
 
-    // D. Utilities on 10th (electricity, water, broadband)
+    // Utilities on 10th
     transactions.push({
       id: `tx_${userId}_utilities_${year}_${formatMonth}`,
       userId,
       date: dateStr(10),
       description: "BILLPAY - ELECTRICITY & BROADBAND SERVICES",
-      amount: 8000,
+      amount: utilities,
       category: "utilities",
       type: "expense"
     });
 
-    // E. Groceries (2 installments, 7th & 21st)
+    // Groceries (split in 2)
     transactions.push({
       id: `tx_${userId}_groceries_1_${year}_${formatMonth}`,
       userId,
       date: dateStr(7),
       description: "POS - SMART BAZAAR GROCERIES",
-      amount: 7500,
+      amount: groceries / 2,
       category: "groceries",
       type: "expense"
     });
@@ -221,18 +190,18 @@ export function generateSeedData(): DbSchema {
       userId,
       date: dateStr(21),
       description: "UPI - LOCAL FRESH MART",
-      amount: 7500,
+      amount: groceries / 2,
       category: "groceries",
       type: "expense"
     });
 
-    // F. Dining out & Shopping (variable, middle/end of month)
+    // Dining & Shopping (split in 2)
     transactions.push({
       id: `tx_${userId}_dining_${year}_${formatMonth}`,
       userId,
       date: dateStr(15),
       description: "UPI - ZOMATO RESTAURANT PAY",
-      amount: 6000,
+      amount: diningShopping / 2,
       category: "dining_shopping",
       type: "expense"
     });
@@ -241,85 +210,139 @@ export function generateSeedData(): DbSchema {
       userId,
       date: dateStr(25),
       description: "POS - LIFESTYLE APPARELS",
-      amount: 6000,
+      amount: diningShopping / 2,
       category: "dining_shopping",
       type: "expense"
     });
 
-    // G. Miscellaneous Expenses
+    // Miscellaneous
     transactions.push({
       id: `tx_${userId}_misc_${year}_${formatMonth}`,
       userId,
       date: dateStr(28),
       description: "UPI - CAB SERVICE CHARGES",
-      amount: 5000,
+      amount: misc,
       category: "miscellaneous",
       type: "expense"
     });
 
-    // H. Existing small SIP (accumulated retirement investment) on 8th
+    // SIP
     transactions.push({
       id: `tx_${userId}_existing_sip_${year}_${formatMonth}`,
       userId,
       date: dateStr(8),
       description: "ACH DEBIT - SBI BLUECHIP SIP INVESTMENT",
-      amount: 5000,
+      amount: sip,
       category: "investment",
       type: "expense"
     });
   }
+  return transactions;
+}
 
-  // 4. Validate and calculate the digital financial twin metrics based on generated data
-  // Net salary = 150000
-  // Total fixed expenses = 25000 (rent) + 15000 (car EMI) + 8000 (utilities) + 15000 (groceries) + 12000 (dining) + 5000 (misc) + 5000 (current SIP)
-  // Total monthly outflow = 85,000 (Rent + EMI + utilities + groceries + shopping + misc + current SIP)
-  // Monthly savings = Income (150000) - Expenses (Rent + Live expenses = 80000) = ₹70,000 (which feeds savings account and investments)
-  // Let's compute average expenses. Rent (25000) + EMI (15000) + Groceries (15000) + Dining/Shopping (12000) + Utilities (8000) + Misc (5000) = 80,000.
-  // With existing SIP (5000), total monthly outflow is 85,000.
-  // Average income = 150000
-  // Average expenses = 85000 (inclusive of current SIP and Car EMI)
-  // Savings rate = (150000 - 80000) / 150000 = 46.6% (excluding investment outflow as raw savings)
-  // Or including investment: let's set averageExpenses to 80000 and SIP is separate, or keep averageExpenses = 85000.
-  // Let's compute averageExpenses = 85000.
-  // Savings Rate = (Average Income - Average Expenses) / Average Income = (150000 - 85000) / 150000 = 43.3%
-  const averageIncome = 150000;
-  const averageExpenses = 85000;
-  const savingsRate = Math.round(((averageIncome - averageExpenses) / averageIncome) * 100 * 10) / 10; // 43.3%
+export function generateSeedData(): DbSchema {
+  const currentDate = new Date();
   
-  // Emergency Fund covers savingsAccount / averageExpenses
-  const emergencyFundMonths = Math.round((user.savingsBalance / averageExpenses) * 100) / 100; // 7.29 months
-  
-  // Debt to income ratio (Car loan EMI / Monthly income)
-  const debtToIncome = Math.round((15000 / averageIncome) * 100); // 10%
+  // 1. Users Setup
+  const userRajesh: User = {
+    id: "user_rajesh",
+    name: "Rajesh Kumar",
+    email: "rajesh.kumar@yono.sbi",
+    role: "customer",
+    creditScore: 780,
+    savingsBalance: 620000
+  };
 
-  // Financial Health Score
-  // Calculation basis: 
-  // Credit score >= 750 (40 pts) -> Rajesh gets 40
-  // Savings Rate >= 30% (30 pts) -> Rajesh gets 30 (43.3%)
-  // Emergency Fund >= 6 months (20 pts) -> Rajesh gets 20 (7.29 months)
-  // Debt to income < 20% (10 pts) -> Rajesh gets 10 (10%)
-  // Total Health Score = 40 + 30 + 20 + 10 = 100.
-  // Let's make it a realistic 88 (taking some off for existing debt).
-  const financialHealthScore = 88;
+  const userAnanya: User = {
+    id: "user_ananya",
+    name: "Ananya Sharma",
+    email: "ananya.sharma@yono.sbi",
+    role: "customer",
+    creditScore: 680, // Prime is >=750; Ananya is building credit
+    savingsBalance: 350000
+  };
 
-  const financialTwin: FinancialTwin = {
-    userId,
-    averageIncome,
-    averageExpenses,
-    savingsRate,
-    emergencyFundMonths,
-    debtToIncome,
-    financialHealthScore,
+  // 2. Goals Setup
+  const goals: Goal[] = [
+    // Rajesh goals
+    {
+      id: "goal_home_rajesh",
+      userId: "user_rajesh",
+      title: "Buy 2BHK Flat in Pune",
+      targetAmount: 6000000,
+      timeframeMonths: 60,
+      category: "home",
+      status: "active",
+      currentAmount: 900000 // ₹9 Lakhs saved
+    },
+    {
+      id: "goal_retirement_rajesh",
+      userId: "user_rajesh",
+      title: "Retirement Corpus",
+      targetAmount: 20000000,
+      timeframeMonths: 240,
+      category: "retirement",
+      status: "active",
+      currentAmount: 150000
+    },
+    // Ananya goals
+    {
+      id: "goal_car_ananya",
+      userId: "user_ananya",
+      title: "Buy SUV Car",
+      targetAmount: 1200000, // ₹12 Lakhs
+      timeframeMonths: 24,
+      category: "wealth",
+      status: "active",
+      currentAmount: 300000
+    },
+    {
+      id: "goal_retirement_ananya",
+      userId: "user_ananya",
+      title: "Retirement Fund",
+      targetAmount: 10000000,
+      timeframeMonths: 180,
+      category: "retirement",
+      status: "active",
+      currentAmount: 100000
+    }
+  ];
+
+  // 3. Transactions Generator
+  const transactions: Transaction[] = [
+    ...generateUserTransactions("user_rajesh", false),
+    ...generateUserTransactions("user_ananya", true)
+  ];
+
+  // 4. Financial Twin Setup
+  const twinRajesh: FinancialTwin = {
+    userId: "user_rajesh",
+    averageIncome: 150000,
+    averageExpenses: 85000,
+    savingsRate: 43.3,
+    emergencyFundMonths: Math.round((620000 / 85000) * 100) / 100, // 7.29 months
+    debtToIncome: 10, // EMI 15000 / 150000
+    financialHealthScore: 88,
     lastUpdated: currentDate.toISOString().split("T")[0]
   };
 
-  // 5. Schema Assembly
+  const twinAnanya: FinancialTwin = {
+    userId: "user_ananya",
+    averageIncome: 80000,
+    averageExpenses: 45000,
+    savingsRate: 43.8,
+    emergencyFundMonths: Math.round((350000 / 45000) * 100) / 100, // 7.78 months
+    debtToIncome: 0,
+    financialHealthScore: 78, // Slightly lower due to credit score 680
+    lastUpdated: currentDate.toISOString().split("T")[0]
+  };
+
   return {
-    users: [user],
-    financialTwin: [financialTwin],
+    users: [userRajesh, userAnanya],
+    financialTwin: [twinRajesh, twinAnanya],
     goals,
     transactions,
-    recommendations: [], // Generated by rules engine at runtime/first launch
+    recommendations: [], // Evaluated dynamically at runtime
     approvals: [],
     memoryLayer: []
   };

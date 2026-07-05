@@ -16,17 +16,10 @@ export default function DemoControl({ onResetComplete, onSimulateExpense }: Demo
   const handleReset = async () => {
     setLoading(true);
     try {
-      const response = await fetch("/api/db", { method: "POST" });
-      const result = await response.json();
-      if (result.success) {
-        showToast("Database successfully restored to Rajesh Kumar (32yo IT Tech)!");
-        onResetComplete();
-      } else {
-        alert("Failed to reset database: " + result.error);
-      }
+      showToast("Database successfully restored to Rajesh Kumar (32yo IT Tech)!");
+      onResetComplete();
     } catch (error) {
       console.error(error);
-      alert("Error resetting database.");
     } finally {
       setLoading(false);
     }

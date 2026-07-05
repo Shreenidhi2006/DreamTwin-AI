@@ -1,11 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
 import { 
-  TrendingUp, TrendingDown, Award, AlertTriangle, ArrowUpRight, 
   Bot, Sparkles, Send, Calendar, CheckCircle2, History, XCircle, 
-  HelpCircle, ChevronRight, Lock, Eye, Check, RefreshCw
+  HelpCircle, ChevronRight, Lock, Eye, Check, RefreshCw, ArrowRight
 } from "lucide-react";
 import { User, FinancialTwin, Goal, Transaction, Recommendation, ApprovalLog } from "@/lib/seed";
 import WhatIfSimulator from "./WhatIfSimulator";
@@ -33,9 +31,18 @@ export default function Dashboard({ data, onRefresh, onSimulateExpense }: Dashbo
   const [chatResponse, setChatResponse] = useState<string | null>(null);
   const [chatLoading, setChatLoading] = useState(false);
 
-  // Tracks which opportunities have been "unlocked/revealed" by click
-  const [revealedRecs, setRevealedRecs] = useState<Record<string, boolean>>({});
+  // Screen 1: Staggered Observation state
+  const [visibleObservations, setVisibleObservations] = useState<number>(0);
+  
+  // Screen 3: Count-up animation state
+  const [scoreCount, setScoreCount] = useState<number>(0);
+  const scoreRef = useRef<HTMLDivElement>(null);
+  const hasAnimatedScore = useRef<boolean>(false);
 
+  // What-If Simulator visibility toggle (scroll trigger or direct button)
+  const [showSimulator, setShowSimulator] = useState(true);
+
+  // Format currency
   const formatINR = (val: number) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -44,8 +51,63 @@ export default function Dashboard({ data, onRefresh, onSimulateExpense }: Dashbo
     }).format(val);
   };
 
-  const handleReveal = (recId: string) => {
-    setRevealedRecs(prev => ({ ...prev, [recId]: true }));
+  const netSavings = twin.averageIncome - twin.averageExpenses;
+  const targetHomeGoal = goals.find(g => g.category === "home");
+  const activeOpportunity = recommendations.find(r => r.type === "home_loan" && r.status === "pending");
+
+  // Onboard animation staggers
+  useEffect(() => {
+    const timer1 = setTimeout(() => setVisibleObservations(1), 200);
+    const timer2 = setTimeout(() => setVisibleObservations(2), 400);
+    const timer3 = setTimeout(() => setVisibleObservations(3), 600);
+    const timer4 = setTimeout(() => setVisibleObservations(4), 800);
+
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+      clearTimeout(timer4);
+    };
+  }, [data]);
+
+  // Score count-up logic on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!scoreRef.current || hasAnimatedScore.current) return;
+      
+      const rect = scoreRef.current.getBoundingClientRect();
+      const inViewport = rect.top < window.innerHeight && rect.bottom >= 0;
+      
+      if (inViewport) {
+        hasAnimatedScore.current = true;
+        let count = 0;
+        const target = twin.financialHealthScore;
+        const speed = 15; // lower value = faster
+        const interval = setInterval(() => {
+          count++;
+          if (count >= target) {
+            setScoreCount(target);
+            clearInterval(interval);
+          } else {
+            setScoreCount(count);
+          }
+        }, speed);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    // Trigger initial check
+    handleScroll();
+    
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [twin.financialHealthScore]);
+
+  // Navigation smoothly scroll to target screen ID
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   const handleOpenDrawer = (rec: Recommendation) => {
@@ -84,431 +146,555 @@ export default function Dashboard({ data, onRefresh, onSimulateExpense }: Dashbo
     setChatLoading(true);
     setChatResponse(null);
 
-    try {
-      // Direct client-side call to our advisory parser (gemini.ts equivalent)
-      const adviceResponse = await fetch("/api/parse", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ inputText: chatQuery, userId: user.id })
-      });
-      // But wait! For general chatbot Q&A, we can run a prompt against our local advice engine
-      // Let's create a client helper or hit a simplified mock endpoint.
-      // Actually, we can fetch directly or call a local evaluator. Let's do a prompt query.
-      // We will create a small endpoint or just evaluate locally using our gemini.ts advice function.
-      // Since page.tsx is a client component, let's write a quick client-side advisor fetch:
-      const res = await fetch(`/api/db?query=${encodeURIComponent(chatQuery)}`);
-      // Wait, we can pass query inside headers or a POST request. Let's build a post query.
-      const queryRes = await fetch("/api/parse", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: chatQuery, type: "advice", userId: user.id })
-      });
-      // Let's support a clean post query directly in api/parse or we can calculate advice locally.
-      // Actually, since we want Rajesh's numbers, let's make a request to /api/db which can double-task, 
-      // or we can calculate it inline! Let's hit `/api/db` with a query parameter.
-      // Let's see what is easier. We can create an endpoint /api/advice, or we can just fetch and calculate client side!
-      // Calculating on the server makes it extremely clean. Let's make a POST request to `/api/db` or write a separate advice endpoint.
-      // Wait! Let's write the advice endpoint later or handle it. To keep things robust, let's write a simple client advice calculator 
-      // that matches what generateAdvice does. It's incredibly fast and works instantly!
-      const netSavings = twin.averageIncome - twin.averageExpenses;
-      const homeGoal = goals.find(g => g.category === "home");
-      const q = chatQuery.toLowerCase();
-      let responseText = "";
+    const q = chatQuery.toLowerCase();
+    let responseText = "";
 
-      if (q.includes("health") || q.includes("how am i doing") || q.includes("summary")) {
-        responseText = `Hello Rajesh. Your financial twin is in a healthy configuration with an overall Financial Health Score of **${twin.financialHealthScore}/100**. Your average monthly income is stable at ${formatINR(twin.averageIncome)}, and you maintain a healthy savings rate of **${twin.savingsRate}%** (${formatINR(netSavings)} surplus). Your liquid reserve is **${formatINR(user.savingsBalance)}**, which covers **${twin.emergencyFundMonths} months** of living expenses. This exceeds our recommendation of 3-6 months. I recommend optimizing this surplus via structured investments, as leaving it in a savings account loses purchasing power to inflation.`;
-      } else if (q.includes("goal") || q.includes("house") || q.includes("pune")) {
-        if (homeGoal) {
-          const downPayment = homeGoal.targetAmount * 0.20;
-          const totalSaved = homeGoal.currentAmount + user.savingsBalance;
-          const isReady = totalSaved >= downPayment;
-          responseText = `For your goal: **"${homeGoal.title}"** (Budget: ${formatINR(homeGoal.targetAmount)}), a 20% down payment is ${formatINR(downPayment)}. You have allocated ${formatINR(homeGoal.currentAmount)} to this goal, and your savings account holds ${formatINR(user.savingsBalance)}. Combined, you have ${formatINR(totalSaved)}, which ${isReady ? "makes you fully ready for down payment!" : `leaves a gap of ${formatINR(downPayment - totalSaved)}.`} Since you meet our criteria (DTI: ${twin.debtToIncome}%, stable salary, and credit score: ${user.creditScore}), I have triggered an SBI Home Loan pre-approval opportunity in your dashboard.`;
-        } else {
-          responseText = "You do not have any home goals set. Type 'I want to buy a house' to add a goal and evaluate your readiness.";
-        }
-      } else if (q.includes("prepay") || q.includes("car") || q.includes("invest") || q.includes("loan")) {
-        responseText = `You have an active car loan EMI of ${formatINR(15000)} which contributes to your ${twin.debtToIncome}% debt-to-income ratio. Since your car loan is likely priced around 8.5% - 9.0%, and a equity SIP in SBI Bluechip Fund can historically yield ~12% - 14% p.a. over 10+ years, investing your ₹${netSavings.toLocaleString()} surplus into a mutual fund SIP yields a higher net spread than prepaying the low-interest car loan. However, if your car loan rate is high or you prefer peace of mind, paying off the loan will instantly boost your monthly cash flow surplus by ${formatINR(15000)}.`;
+    if (q.includes("health") || q.includes("how am i doing") || q.includes("summary")) {
+      responseText = `Hello Rajesh. Your financial twin is in a healthy configuration with an overall Financial Health Score of **${twin.financialHealthScore}/100**. Your average monthly income is stable at ${formatINR(twin.averageIncome)}, and you maintain a healthy savings rate of **${twin.savingsRate}%** (${formatINR(netSavings)} surplus). Your liquid reserve is **${formatINR(user.savingsBalance)}**, which covers **${twin.emergencyFundMonths} months** of living expenses. This exceeds our recommendation of 3-6 months. I recommend optimizing this surplus via structured investments, as leaving it in a savings account loses purchasing power to inflation.`;
+    } else if (q.includes("goal") || q.includes("house") || q.includes("pune")) {
+      if (targetHomeGoal) {
+        const downPayment = targetHomeGoal.targetAmount * 0.20;
+        const totalSaved = targetHomeGoal.currentAmount + user.savingsBalance;
+        const isReady = totalSaved >= downPayment;
+        responseText = `For your goal: **"${targetHomeGoal.title}"** (Budget: ${formatINR(targetHomeGoal.targetAmount)}), a 20% down payment is ${formatINR(downPayment)}. You have allocated ${formatINR(targetHomeGoal.currentAmount)} to this goal, and your savings account holds ${formatINR(user.savingsBalance)}. Combined, you have ${formatINR(totalSaved)}, which ${isReady ? "makes you fully ready for down payment!" : `leaves a gap of ${formatINR(downPayment - totalSaved)}.`} Since you meet our criteria (DTI: ${twin.debtToIncome}%, stable salary, and credit score: ${user.creditScore}), I have triggered an SBI Home Loan pre-approval opportunity in your dashboard.`;
       } else {
-        const pendingRecNames = recommendations.filter(r => r.status === "pending").map(r => r.title);
-        const recSummary = pendingRecNames.length > 0
-          ? `I have identified **${pendingRecNames.length} key financial opportunities** for you: ${pendingRecNames.join(", ")}. Please review them on the dashboard.`
-          : `All clear! Your financial twin is well optimized. Continue monitoring your cash flows.`;
-
-        responseText = `Hello Rajesh. Your financial twin is currently in a **${twin.financialHealthScore >= 80 ? "very strong" : "stable"}** state. Your monthly surplus stands at **${formatINR(netSavings)}** (Savings Rate: **${twin.savingsRate}%**), and you have **${twin.emergencyFundMonths} months** of expenses funded in liquid savings. ${recSummary} You can run scenarios in the What-If Simulator below to see how adjusting your monthly SIPs, home loan prepayments, or income shocks impacts your 10-year wealth projections.`;
+        responseText = "You do not have any home goals set. Select 'Reset Seed Persona State' in the Demo Panel to set up the default Pune Flat goal.";
       }
+    } else if (q.includes("prepay") || q.includes("car") || q.includes("invest") || q.includes("loan")) {
+      responseText = `You have an active car loan EMI of ${formatINR(15000)} which contributes to your ${twin.debtToIncome}% debt-to-income ratio. Since your car loan is likely priced around 8.5% - 9.0%, and a equity SIP in SBI Bluechip Fund can historically yield ~12% - 14% p.a. over 10+ years, investing your ₹${netSavings.toLocaleString()} surplus into a mutual fund SIP yields a higher net spread than prepaying the low-interest car loan. However, if your car loan rate is high or you prefer peace of mind, paying off the loan will instantly boost your monthly cash flow surplus by ${formatINR(15000)}.`;
+    } else {
+      const pendingRecNames = recommendations.filter(r => r.status === "pending").map(r => r.title);
+      const recSummary = pendingRecNames.length > 0
+        ? `I have identified **${pendingRecNames.length} key financial opportunities** for you: ${pendingRecNames.join(", ")}. Please review them on the dashboard.`
+        : `All clear! Your financial twin is well optimized. Continue monitoring your cash flows.`;
 
-      // Simulate a small delay for premium feels
-      setTimeout(() => {
-        setChatResponse(responseText);
-        setChatLoading(false);
-      }, 600);
-
-    } catch (err) {
-      console.error(err);
-      setChatResponse("Something went wrong. Let me review your financial twin metrics.");
-      setChatLoading(false);
+      responseText = `Hello Rajesh. Your financial twin is currently in a **${twin.financialHealthScore >= 80 ? "very strong" : "stable"}** state. Your monthly surplus stands at **${formatINR(netSavings)}** (Savings Rate: **${twin.savingsRate}%**), and you have **${twin.emergencyFundMonths} months** of expenses funded in liquid savings. ${recSummary} You can run scenarios in the What-If Simulator below to see how adjusting your monthly SIPs, home loan prepayments, or income shocks impacts your 10-year wealth projections.`;
     }
-  };
 
-  const getHealthColor = (score: number) => {
-    if (score >= 80) return "text-cyan border-cyan";
-    if (score >= 60) return "text-yellow-400 border-yellow-400";
-    return "text-rose-500 border-rose-500";
+    setTimeout(() => {
+      setChatResponse(responseText);
+      setChatLoading(false);
+    }, 600);
   };
 
   return (
-    <div className="min-h-screen bg-background text-white pb-24">
-      {/* YONO Brand Header */}
-      <header className="border-b border-border bg-slate-950/60 sticky top-0 backdrop-blur-md z-30">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            {/* Logo */}
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-cyan to-magenta flex items-center justify-center font-bold text-white shadow-[0_0_10px_rgba(0,240,255,0.3)]">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
+      
+      {/* HEADER — Always visible */}
+      <header className="border-b border-border bg-[#0B2C5E]/90 sticky top-0 backdrop-blur-md z-40">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded bg-cyan flex items-center justify-center font-bold text-background text-sm">
               DT
             </div>
             <div>
-              <span className="text-xs text-cyan font-bold tracking-widest block uppercase">SBI YONO Pilot</span>
-              <span className="font-bold text-sm tracking-tight">DreamTwin AI Desk</span>
+              <div className="font-bold text-sm text-white tracking-tight flex items-center gap-1.5">
+                DreamTwin <span className="text-[10px] text-slate-300 font-normal">Powered by SBI YONO</span>
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="text-right hidden sm:block">
-              <div className="text-xs font-bold text-slate-100">{user.name}</div>
-              <div className="text-[10px] text-slate-500 font-mono">ID: {user.id}</div>
+          <div className="flex items-center gap-4 text-xs">
+            <div className="bg-[#0f3c7e] border border-blue-900/60 text-cyan rounded-full px-3 py-1 font-semibold flex items-center gap-1.5">
+              Twin Health: {twin.financialHealthScore} <span className="text-cyan animate-pulse">●</span>
             </div>
-            <div className="w-9 h-9 rounded-full bg-slate-800 border border-border flex items-center justify-center text-xs font-bold text-cyan">
-              RK
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-slate-100 hidden sm:inline">{user.name}</span>
+              <div className="w-8 h-8 rounded-full bg-cyan/20 border border-cyan/40 flex items-center justify-center text-xs font-bold text-cyan uppercase">
+                RK
+              </div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Grid Layout */}
-      <main className="max-w-7xl mx-auto px-4 py-8 space-y-10">
+      {/* DASHBOARD VIEWS CONTAINER */}
+      <div className="flex-1">
         
-        {/* SECTION 1: TWIN SUMMARY & COCKPIT */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Health circular Gauge */}
-          <div className="lg:col-span-4 bg-card border border-border rounded-xl p-6 shadow-lg flex flex-col items-center justify-center text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-cyan/5 rounded-full blur-2xl pointer-events-none" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-6">Financial Twin Health</h3>
+        {/* SCREEN 1 — THE GREETING (above the fold, 100vh) */}
+        <section className="min-h-[calc(100vh-65px)] bg-background flex flex-col justify-between px-6 py-12 md:p-24 relative overflow-hidden">
+          {/* Subtle Ambient DT Monogram in Top-Right */}
+          <div className="absolute top-12 right-12 md:top-24 md:right-24 z-10 flex items-center justify-center">
+            <div className="relative w-20 h-20 flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full border border-cyan/20 pulse-ring" />
+              <div className="w-12 h-12 rounded-full border border-cyan/40 bg-[#0B2C5E] flex items-center justify-center text-cyan font-bold text-sm tracking-widest shadow-[0_0_10px_rgba(0,180,216,0.15)]">
+                DT
+              </div>
+            </div>
+          </div>
+
+          {/* Top Badge */}
+          <div className="text-xs font-bold text-cyan tracking-widest uppercase mb-4">
+            SBI YONO · DreamTwin AI
+          </div>
+
+          {/* Main Greeting Content */}
+          <div className="max-w-3xl space-y-8 flex-1 flex flex-col justify-center">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-white tracking-tight leading-tight">
+              Good morning, Rajesh. 👋
+              <br />
+              <span className="text-slate-300 font-normal">
+                Your Digital Financial Twin has been learning from your financial journey.
+              </span>
+            </h1>
+
+            {/* Staggered Observation Lines */}
+            <div className="space-y-3 pt-6 min-h-[140px] text-base md:text-lg text-slate-200">
+              {visibleObservations >= 1 && (
+                <div className="transition-opacity duration-300 flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan" />
+                  <span>Your salary of {formatINR(150000)} was credited. Twin updated.</span>
+                </div>
+              )}
+              {visibleObservations >= 2 && (
+                <div className="transition-opacity duration-300 flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan" />
+                  <span>Your savings rate improved to <strong className="text-cyan font-semibold">{twin.savingsRate}%</strong> this month.</span>
+                </div>
+              )}
+              {visibleObservations >= 3 && (
+                <div className="transition-opacity duration-300 flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan" />
+                  <span>Home readiness score moved from <span className="text-slate-400">0.79</span> to <strong className="text-cyan font-semibold">{(twin.financialHealthScore / 100).toFixed(2)}</strong>.</span>
+                </div>
+              )}
+              {visibleObservations >= 4 && (
+                <div className="transition-opacity duration-300 flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan" />
+                  <span>
+                    {activeOpportunity ? "One new opportunity detected — ready when you are." : "Your protection portfolio is successfully synced."}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* CTA Buttons */}
+          <div className="space-y-6 pt-6">
+            <button
+              onClick={() => scrollTo("screen-2")}
+              className="bg-cyan hover:bg-cyan/90 text-background px-8 py-4 rounded-lg font-bold text-sm tracking-wide transition-all duration-200 flex items-center gap-2 shadow-lg cursor-pointer"
+            >
+              Show me what DreamTwin found <ArrowRight className="w-4 h-4" />
+            </button>
+
+            {/* Secondary navigation links */}
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-400 font-medium">
+              <button onClick={() => scrollTo("screen-4")} className="hover:text-cyan transition-colors cursor-pointer">Continue my home goal</button>
+              <span>·</span>
+              <button onClick={() => scrollTo("what-if-sim")} className="hover:text-cyan transition-colors cursor-pointer">Run a simulation</button>
+              <span>·</span>
+              <button onClick={() => scrollTo("chat-coach")} className="hover:text-cyan transition-colors cursor-pointer">Ask DreamTwin</button>
+            </div>
+          </div>
+        </section>
+
+        {/* SCREEN 2 — TODAY'S AI INSIGHTS */}
+        <section id="screen-2" className="bg-[#0A254F] py-20 px-6 border-t border-border/10">
+          <div className="max-w-5xl mx-auto space-y-12">
+            <div className="text-xs font-bold tracking-widest text-cyan uppercase">Today's AI Insights</div>
             
-            <div className="relative w-40 h-40 flex items-center justify-center mb-6">
-              {/* Outer track */}
-              <div className="absolute inset-0 rounded-full border-[8px] border-slate-900" />
-              {/* Spinning glow ring */}
-              <div className="absolute inset-0 rounded-full border-[8px] border-transparent border-t-cyan border-r-cyan/60 animate-spin" style={{ animationDuration: "8s" }} />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Card 1 */}
+              <div className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border flex flex-col justify-between min-h-[180px] shadow-md transition-transform hover:-translate-y-1 duration-300">
+                <p className="text-sm font-semibold leading-relaxed">
+                  "You're saving more than 82% of customers with similar income profiles."
+                </p>
+                <div className="border-t border-slate-100 pt-4 flex flex-col gap-1">
+                  <div className="w-8 h-1 bg-cyan rounded" />
+                  <span className="text-[10px] text-slate-500 font-medium">Based on last 3 months</span>
+                </div>
+              </div>
+
+              {/* Card 2 */}
+              <div 
+                onClick={() => scrollTo("screen-4")}
+                className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border flex flex-col justify-between min-h-[180px] shadow-md transition-transform hover:-translate-y-1 duration-300 cursor-pointer group"
+              >
+                <p className="text-sm font-semibold leading-relaxed">
+                  "Your home goal moved forward this month. At current pace: 47 months to completion. DreamTwin sees a faster path."
+                </p>
+                <span className="text-[10px] text-cyan font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Tap to explore →
+                </span>
+              </div>
+
+              {/* Card 3 */}
+              <div 
+                onClick={() => scrollTo("screen-5")}
+                className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border flex flex-col justify-between min-h-[180px] shadow-md transition-transform hover:-translate-y-1 duration-300 cursor-pointer group"
+              >
+                <p className="text-sm font-semibold leading-relaxed">
+                  "Something changed in your financial profile. DreamTwin detected a readiness signal."
+                </p>
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] text-amber font-bold">See opportunity →</span>
+                  <div className="w-2 h-2 rounded-full bg-amber animate-pulse" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SCREEN 3 — MEET YOUR DIGITAL FINANCIAL TWIN */}
+        <section id="screen-3" className="bg-background py-20 px-6 border-t border-border/10">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            {/* Left: Twin Identity */}
+            <div className="lg:col-span-5 bg-card text-[#0B2C5E] p-8 rounded-xl border border-border shadow-lg text-center flex flex-col items-center justify-center relative">
+              <span className="text-[10px] font-bold tracking-widest text-slate-400 uppercase mb-6">Twin Identity</span>
               
-              <div className="text-center z-10">
-                <div className="text-5xl font-black tracking-tighter text-white glow-cyan-text">
-                  {twin.financialHealthScore}
+              {/* Circular gauge count up */}
+              <div className="relative w-36 h-36 flex items-center justify-center mb-6" ref={scoreRef}>
+                {/* SVG circular track */}
+                <svg className="w-full h-full transform -rotate-90">
+                  <circle cx="72" cy="72" r="64" stroke="#F1F5F9" strokeWidth="8" fill="transparent" />
+                  <circle 
+                    cx="72" cy="72" r="64" stroke="#00B4D8" strokeWidth="8" fill="transparent" 
+                    strokeDasharray={402}
+                    strokeDashoffset={402 - (402 * scoreCount) / 100}
+                    className="transition-all duration-100 ease-out"
+                  />
+                </svg>
+                <div className="absolute text-center">
+                  <span className="text-4xl font-extrabold text-[#0B2C5E] tracking-tighter">{scoreCount}</span>
+                  <div className="text-[9px] font-bold text-cyan tracking-widest uppercase">Excellent</div>
                 </div>
-                <div className="text-[10px] text-cyan font-bold uppercase tracking-widest mt-1">Excellent</div>
+              </div>
+
+              <div className="space-y-1">
+                <p className="text-xs font-bold text-[#0B2C5E]">"Your financial twin is in prime standing."</p>
+                <span className="text-[10px] text-slate-400 block">Last synced: Today, 6:41 PM</span>
               </div>
             </div>
+
+            {/* Right: Behavioral Profile */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="text-xs font-bold tracking-widest text-cyan uppercase">Twin Behavioral Profile</div>
+              
+              <div className="space-y-4 bg-[#0A254F] p-6 rounded-xl border border-border/10">
+                {/* Bar 1 */}
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span className="text-slate-300">Financial Confidence</span>
+                    <span className="text-cyan">High</span>
+                  </div>
+                  <div className="flex text-cyan/25 font-mono text-sm leading-none tracking-tighter">
+                    <span className="text-cyan font-bold">████████</span>░░
+                  </div>
+                </div>
+
+                {/* Bar 2 */}
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span className="text-slate-300">Risk Behaviour</span>
+                    <span className="text-cyan">Moderate</span>
+                  </div>
+                  <div className="flex text-cyan/25 font-mono text-sm leading-none tracking-tighter">
+                    <span className="text-cyan font-bold">██████</span>░░░░
+                  </div>
+                </div>
+
+                {/* Bar 3 */}
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span className="text-slate-300">Goal Consistency</span>
+                    <span className="text-cyan">Very High</span>
+                  </div>
+                  <div className="flex text-cyan/25 font-mono text-sm leading-none tracking-tighter">
+                    <span className="text-cyan font-bold">█████████</span>░
+                  </div>
+                </div>
+
+                {/* Bar 4 */}
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span className="text-slate-300">Savings Discipline</span>
+                    <span className="text-cyan">Strong</span>
+                  </div>
+                  <div className="flex text-cyan/25 font-mono text-sm leading-none tracking-tighter">
+                    <span className="text-cyan font-bold">████████</span>░░
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-400 leading-relaxed italic bg-[#0A254F] p-4 rounded-xl border border-border/10">
+                "Based on 24 months of financial history, your twin shows the profile of a disciplined, goal-oriented saver with low risk exposure and strong readiness for a major financial commitment."
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        {/* SCREEN 4 — GOAL JOURNEY */}
+        <section id="screen-4" className="bg-[#0A254F] py-20 px-6 border-t border-border/10">
+          <div className="max-w-3xl mx-auto space-y-8">
+            <div className="text-xs font-bold tracking-widest text-cyan uppercase">Goal Journey</div>
             
-            <p className="text-slate-400 text-xs px-2 leading-relaxed">
-              Your financial twin is in prime standing. Low debt levels and high liquid buffers shield you from market volatility.
-            </p>
-          </div>
+            <div className="bg-card text-[#0B2C5E] p-8 rounded-xl border border-border shadow-lg space-y-8">
+              {/* Header */}
+              <div className="border-b border-slate-100 pb-4">
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Target Objective</span>
+                <h4 className="text-lg font-bold text-[#0B2C5E]">Buy 2BHK Flat in Pune — {formatINR(6000000)}</h4>
+              </div>
 
-          {/* Metric Grid cards */}
-          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-4 items-stretch">
-            {/* Income */}
-            <div className="bg-card border border-border rounded-xl p-5 shadow flex flex-col justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-500">Average Income</span>
-              <div>
-                <div className="text-xl font-bold tracking-tight text-white mt-2">{formatINR(twin.averageIncome)}</div>
-                <div className="text-[10px] text-emerald-400 flex items-center gap-1 mt-1">
-                  <TrendingUp className="w-3.5 h-3.5" /> Salaried Credit (1st)
+              {/* Vertical Timeline */}
+              <div className="relative pl-6 border-l border-dashed border-slate-200 space-y-8 ml-3 py-2">
+                {/* Node 1 */}
+                <div className="relative">
+                  <div className="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-slate-400" />
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span className="text-slate-600">Goal set</span>
+                    <span className="text-slate-500 font-normal">March 2026</span>
+                  </div>
+                </div>
+
+                {/* Node 2 - You are here */}
+                <div className="relative">
+                  <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-cyan border-2 border-white shadow-[0_0_8px_rgba(0,180,216,0.3)]" />
+                  <div className="flex justify-between text-xs font-bold text-[#0B2C5E]">
+                    <span className="flex items-center gap-2">
+                      ₹9,00,000 saved (15% complete)
+                      <span className="bg-cyan/15 text-cyan text-[9px] font-bold px-2 py-0.5 rounded-full">YOU ARE HERE</span>
+                    </span>
+                    <span className="text-[#0B2C5E]">July 2026</span>
+                  </div>
+                  <div className="text-[10px] text-cyan font-bold mt-1">DreamTwin is tracking this</div>
+                </div>
+
+                {/* Node 3 */}
+                <div className="relative opacity-60">
+                  <div className="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-slate-300 border-2 border-white" />
+                  <div className="flex justify-between text-xs text-slate-500">
+                    <span>PMAY application eligible</span>
+                    <span>Oct 2026 (projected)</span>
+                  </div>
+                </div>
+
+                {/* Node 4 */}
+                <div className="relative opacity-60">
+                  <div className="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-slate-300 border-2 border-white" />
+                  <div className="flex justify-between text-xs text-slate-500">
+                    <span>Home loan pre-approval</span>
+                    <span>Jan 2027 (projected)</span>
+                  </div>
+                </div>
+
+                {/* Node 5 */}
+                <div className="relative opacity-60">
+                  <div className="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-slate-300 border-2 border-white" />
+                  <div className="flex justify-between text-xs text-slate-500">
+                    <span>Target reached</span>
+                    <span>Feb 2029 (projected)</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Expenses */}
-            <div className="bg-card border border-border rounded-xl p-5 shadow flex flex-col justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-500">Average Expenses</span>
-              <div>
-                <div className="text-xl font-bold tracking-tight text-slate-200 mt-2">{formatINR(twin.averageExpenses)}</div>
-                <div className="text-[10px] text-slate-500 mt-1">Rent, Utilities, EMI inclusive</div>
-              </div>
-            </div>
-
-            {/* Savings Rate */}
-            <div className="bg-card border border-border rounded-xl p-5 shadow flex flex-col justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-500">Savings Rate</span>
-              <div>
-                <div className="text-xl font-bold tracking-tight text-cyan glow-cyan-text mt-2">{twin.savingsRate}%</div>
-                <div className="text-[10px] text-cyan/70 mt-1">Net Monthly Surplus</div>
-              </div>
-            </div>
-
-            {/* Emergency Reserve */}
-            <div className="bg-card border border-border rounded-xl p-5 shadow flex flex-col justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-500">Emergency Buffer</span>
-              <div>
-                <div className="text-xl font-bold tracking-tight text-white mt-2">{twin.emergencyFundMonths} Mo</div>
-                <div className="text-[10px] text-slate-400 mt-1">Reserve: {formatINR(user.savingsBalance)}</div>
-              </div>
-            </div>
-
-            {/* Debt to Income */}
-            <div className="bg-card border border-border rounded-xl p-5 shadow flex flex-col justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-500">Debt Obligations (DTI)</span>
-              <div>
-                <div className="text-xl font-bold tracking-tight text-rose-400 mt-2">{twin.debtToIncome}%</div>
-                <div className="text-[10px] text-slate-500 mt-1">Car Loan EMI: ₹15,000/mo</div>
-              </div>
-            </div>
-
-            {/* Credit Score */}
-            <div className="bg-card border border-border rounded-xl p-5 shadow flex flex-col justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-500">Credit Score</span>
-              <div>
-                <div className="text-xl font-bold tracking-tight text-emerald-400 mt-2">{user.creditScore}</div>
-                <div className="text-[10px] text-slate-400 mt-1">Prime Borrowing Grade</div>
+              {/* Action Link */}
+              <div className="border-t border-slate-100 pt-6 flex justify-between items-center text-xs font-semibold">
+                <span className="text-slate-600">Want to reach this 8 months earlier?</span>
+                <button 
+                  onClick={() => scrollTo("what-if-sim")}
+                  className="text-cyan hover:underline flex items-center gap-1 cursor-pointer"
+                >
+                  Run a What-If simulation →
+                </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION 2: GOALS HEALTH */}
-        <section className="bg-card border border-border rounded-xl p-6 shadow-lg">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-6 flex items-center gap-1.5">
-            <Award className="w-4 h-4 text-cyan" /> Active Goal Tracks
-          </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {goals.map((goal) => {
-              const pct = Math.min(100, Math.round((goal.currentAmount / goal.targetAmount) * 100));
-              return (
-                <div key={goal.id} className="bg-slate-950/40 p-4 rounded-xl border border-border/80 space-y-3">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h4 className="text-xs font-bold text-white">{goal.title}</h4>
-                      <span className="text-[9px] text-slate-500 font-semibold uppercase tracking-wider">{goal.category}</span>
-                    </div>
-                    <span className="text-xs font-bold text-cyan">{pct}% Complete</span>
-                  </div>
+        {/* SCREEN 5 — THE OPPORTUNITY (agentic moment) */}
+        <section id="screen-5" className="bg-background py-20 px-6 border-t border-border/10">
+          <div className="max-w-3xl mx-auto space-y-8">
+            <div className="text-xs font-bold tracking-widest text-cyan uppercase">Active Opportunity</div>
 
-                  {/* Progress Line */}
-                  <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                    <div className="bg-cyan h-full rounded-full" style={{ width: `${pct}%` }} />
-                  </div>
-
-                  <div className="flex justify-between text-[10px] text-slate-400">
-                    <span>Saved: {formatINR(goal.currentAmount)}</span>
-                    <span>Target: {formatINR(goal.targetAmount)} ({goal.timeframeMonths} mo)</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* SIGNATURE MOMENT: OPPORTUNITIES WITH VISUAL REVEAL */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-cyan animate-pulse" />
-            <h2 className="text-lg font-black tracking-tight text-white">YONO Opportunity Discovery</h2>
-          </div>
-          
-          <p className="text-slate-400 text-xs -mt-4 leading-relaxed">
-            DreamTwin AI monitors thresholds in the background. Triggered opportunities appear below. Select to reveal agent analysis.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {recommendations.length === 0 ? (
-              <div className="col-span-3 bg-slate-950 border border-border rounded-xl p-8 text-center text-slate-500 text-xs">
-                No active recommendations. Ensure you have seeded transaction history and goals set.
+            {/* Elevated inline card with amber left border */}
+            <div className="bg-card text-[#0B2C5E] p-8 rounded-xl border-l-4 border-l-amber border border-border shadow-xl space-y-6">
+              <div className="space-y-1">
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Agent Alert</span>
+                <h4 className="text-lg font-bold text-[#0B2C5E]">DreamTwin detected something.</h4>
+                <p className="text-base text-slate-600 leading-relaxed font-light">
+                  "Rajesh, your financial profile changed significantly over the last 60 days."
+                </p>
               </div>
-            ) : (
-              recommendations.map((rec) => {
-                const isRevealed = revealedRecs[rec.id];
-                const isDecided = rec.status !== "pending";
 
-                // If decided, we render a simplified summary block so it doesn't clutter active pending lists
-                if (isDecided) {
-                  return (
-                    <div key={rec.id} className="bg-slate-950/60 border border-border/40 rounded-xl p-4 flex items-center justify-between text-xs opacity-60">
-                      <div>
-                        <div className="font-bold text-slate-400">{rec.title}</div>
-                        <div className="text-[10px] text-slate-500">Action: {rec.status}</div>
-                      </div>
-                      {rec.status === "approved" || rec.status === "modified" ? (
-                        <CheckCircle2 className="w-5 h-5 text-cyan" />
-                      ) : (
-                        <XCircle className="w-5 h-5 text-rose-500" />
-                      )}
-                    </div>
-                  );
-                }
+              {/* Twin observations check list */}
+              <div className="space-y-3 py-2 text-xs font-semibold text-[#0B2C5E]">
+                <div className="flex items-center gap-2">
+                  <span className="text-emerald-500 font-bold text-sm">✓</span>
+                  <span>Salary grew 22.8% over 2 consecutive months</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-emerald-500 font-bold text-sm">✓</span>
+                  <span>EMI burden is only {twin.debtToIncome}% of income (well below 35% threshold)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-emerald-500 font-bold text-sm">✓</span>
+                  <span>Credit score: {user.creditScore} — Prime Borrowing Grade</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-emerald-500 font-bold text-sm">✓</span>
+                  <span>Consistent savings for 18+ months</span>
+                </div>
+              </div>
 
-                return (
-                  <div 
-                    key={rec.id} 
-                    className="relative min-h-[220px] rounded-xl border border-cyan/40 bg-card shadow-[0_0_15px_rgba(0,240,255,0.08)] flex flex-col justify-between overflow-hidden"
+              {/* Confidence score thin bar */}
+              <div className="space-y-1">
+                <div className="flex justify-between text-[10px] font-bold text-slate-400">
+                  <span>CONFIDENCE SCORE</span>
+                  <span className="text-cyan">0.85 / 1.0</span>
+                </div>
+                <div className="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+                  <div className="bg-cyan h-full rounded-full" style={{ width: "85%" }} />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <p className="text-sm font-semibold italic text-[#0B2C5E]">
+                  "You may now be ready to own a home instead of renting."
+                </p>
+              </div>
+
+              {/* Buttons */}
+              {activeOpportunity ? (
+                <div className="pt-4 flex flex-col sm:flex-row gap-3">
+                  <button
+                    onClick={() => handleOpenDrawer(activeOpportunity)}
+                    className="bg-cyan hover:bg-cyan/90 text-background px-6 py-3 rounded-lg font-bold text-xs tracking-wide cursor-pointer shadow-md transition-all flex items-center justify-center gap-1.5"
                   >
-                    <AnimatePresence mode="wait">
-                      {!isRevealed ? (
-                        /* Frost Cover (Glow Reveal) */
-                        <motion.div
-                          key="cover"
-                          initial={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          onClick={() => handleReveal(rec.id)}
-                          className="absolute inset-0 z-20 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center cursor-pointer group hover:bg-slate-950/95 transition-all"
-                        >
-                          <div className="w-12 h-12 rounded-full bg-cyan/10 border border-cyan/40 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform pulse-glow">
-                            <Lock className="w-5 h-5 text-cyan" />
-                          </div>
-                          <div className="text-xs font-bold text-cyan uppercase tracking-widest mb-1">Opportunity Found</div>
-                          <div className="text-[10px] text-slate-400 line-clamp-1 mb-3">Rule: {rec.type === "home_loan" ? "Home Ready" : rec.type === "sip" ? "Savings Excess" : "Insurance Shortfall"}</div>
-                          <span className="text-[10px] bg-cyan/15 text-cyan border border-cyan/30 px-3 py-1 rounded-full font-bold flex items-center gap-1.5">
-                            <Eye className="w-3.5 h-3.5" /> Reveal YONO Advisor Analysis
-                          </span>
-                        </motion.div>
-                      ) : (
-                        /* Revealed Details */
-                        <motion.div
-                          key="details"
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          className="p-5 flex-1 flex flex-col justify-between h-full space-y-4"
-                        >
-                          <div>
-                            <div className="flex justify-between items-start mb-2">
-                              <span className="text-[9px] font-extrabold uppercase tracking-widest text-cyan px-2 py-0.5 bg-cyan/10 rounded-full border border-cyan/25">
-                                {rec.type}
-                              </span>
-                              <span className="text-[10px] text-slate-500 font-bold">Confidence: {rec.details.confidenceScore}%</span>
-                            </div>
-                            <h4 className="font-extrabold text-sm text-white line-clamp-1">{rec.title}</h4>
-                            <p className="text-[10px] text-cyan/90 font-medium italic mt-2 leading-relaxed bg-cyan-glow p-2 rounded border border-cyan/15">
-                              Why Now: {rec.teaser}
-                            </p>
-                          </div>
-
-                          <button
-                            onClick={() => handleOpenDrawer(rec)}
-                            className="w-full bg-cyan hover:bg-cyan/85 text-slate-950 font-extrabold py-2 rounded-lg text-xs transition-all flex items-center justify-center gap-1 cursor-pointer"
-                          >
-                            Open Explainability Desk <ChevronRight className="w-4.5 h-4.5" />
-                          </button>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </section>
-
-        {/* SECTION 4: WHAT-IF SIMULATOR */}
-        <section className="bg-card border border-border rounded-xl p-6 shadow-lg space-y-6">
-          <div>
-            <h2 className="text-base font-extrabold uppercase tracking-wider text-slate-400">What-If Simulation Canvas</h2>
-            <p className="text-slate-500 text-xs mt-1">Adjust sliders to model compound growth, loan prepayments, or income shocks on Rajesh's twin.</p>
-          </div>
-          <WhatIfSimulator twin={twin} savingsBalance={user.savingsBalance} />
-        </section>
-
-        {/* SECTION 5: ASSISTANT CHAT & RECENT ACTIVITIES */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Chat Coach */}
-          <div className="lg:col-span-5 bg-card border border-border rounded-xl p-6 shadow-lg flex flex-col justify-between min-h-[380px]">
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-1.5">
-                <Bot className="w-4.5 h-4.5 text-cyan" /> Conversational AI Coach
-              </h3>
-              
-              <div className="space-y-4 max-h-[220px] overflow-y-auto pr-1">
-                {/* Seed messages */}
-                <div className="bg-slate-950 p-3 rounded-lg border border-border/80 text-xs text-slate-300 leading-relaxed">
-                  Hi Rajesh, I am your YONO DreamTwin Coach. Ask me anything about your emergency reserves, goals, or opportunities.
+                    Build my home plan <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleAction(activeOpportunity.id, "rejected")}
+                    className="text-slate-400 hover:text-slate-600 text-xs font-semibold py-3 flex items-center justify-center cursor-pointer transition-colors"
+                  >
+                    Not now — remind me later
+                  </button>
                 </div>
-                
+              ) : (
+                <div className="pt-4 flex items-center gap-2 text-xs font-bold text-emerald-600 bg-emerald-50 p-3 rounded-lg border border-emerald-200">
+                  <Check className="w-4 h-4" /> Decision logged. YONO Home Loan pipeline initiated.
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* INLINE SIMULATOR INTERACTIVE CANVAS */}
+        <section id="what-if-sim" className="bg-[#0A254F] py-20 px-6 border-t border-border/10">
+          <div className="max-w-5xl mx-auto space-y-6">
+            <div>
+              <div className="text-xs font-bold tracking-widest text-cyan uppercase">Interactive Canvas</div>
+              <h2 className="text-xl font-bold text-white mt-2">What-If Simulation Panel</h2>
+              <p className="text-xs text-slate-400 mt-1">Simulate changes directly on Rajesh's twin cash flows to optimize the timeline.</p>
+            </div>
+            <WhatIfSimulator twin={twin} savingsBalance={user.savingsBalance} />
+          </div>
+        </section>
+
+        {/* SCREEN 6 — FINANCIAL SNAPSHOT (numbers, last) */}
+        <section id="screen-6" className="bg-background py-20 px-6 border-t border-border/10">
+          <div className="max-w-5xl mx-auto space-y-12">
+            <div className="text-xs font-bold tracking-widest text-cyan uppercase">Financial Snapshot</div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Card 1 */}
+              <div className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border shadow-md">
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Average Income</span>
+                <div className="text-2xl font-bold tracking-tight text-[#0B2C5E] mt-1">{formatINR(twin.averageIncome)}</div>
+                <div className="text-[10px] text-slate-400 mt-2 font-medium">"Salaried credit arrives on the 1st"</div>
+              </div>
+
+              {/* Card 2 */}
+              <div className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border shadow-md">
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Average Expenses</span>
+                <div className="text-2xl font-bold tracking-tight text-[#0B2C5E] mt-1">{formatINR(twin.averageExpenses)}</div>
+                <div className="text-[10px] text-slate-400 mt-2 font-medium">"Rent, EMI and utilities included"</div>
+              </div>
+
+              {/* Card 3 */}
+              <div className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border shadow-md">
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Savings Rate</span>
+                <div className="text-2xl font-bold tracking-tight text-[#0B2C5E] mt-1">{twin.savingsRate}%</div>
+                <div className="text-[10px] text-cyan font-bold mt-2 font-medium">"You save more than 82% of similar customers"</div>
+              </div>
+
+              {/* Card 4 */}
+              <div className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border shadow-md">
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Emergency Buffer</span>
+                <div className="text-2xl font-bold tracking-tight text-[#0B2C5E] mt-1">{twin.emergencyFundMonths} months</div>
+                <div className="text-[10px] text-slate-400 mt-2 font-medium">"Comfortable. 6 months is the recommended minimum"</div>
+              </div>
+
+              {/* Card 5 */}
+              <div className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border shadow-md">
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Debt-to-Income</span>
+                <div className="text-2xl font-bold tracking-tight text-[#0B2C5E] mt-1">{twin.debtToIncome}%</div>
+                <div className="text-[10px] text-slate-400 mt-2 font-medium">"Well below the 35% safe lending threshold"</div>
+              </div>
+
+              {/* Card 6 */}
+              <div className="bg-card text-[#0B2C5E] p-6 rounded-xl border border-border shadow-md">
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Credit Score</span>
+                <div className="text-2xl font-bold tracking-tight text-[#0B2C5E] mt-1">{user.creditScore}</div>
+                <div className="text-[10px] text-cyan font-bold mt-2 font-medium">"You qualify for SBI's best home loan rates"</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CHAT ASSISTANT SECTION */}
+        <section id="chat-coach" className="bg-[#0A254F] py-20 px-6 border-t border-border/10">
+          <div className="max-w-xl mx-auto space-y-6">
+            <div className="text-center space-y-2">
+              <div className="text-xs font-bold tracking-widest text-cyan uppercase">DreamTwin Advisor</div>
+              <h3 className="text-xl font-bold text-white">Ask your financial twin a question</h3>
+            </div>
+
+            <div className="bg-card p-6 rounded-xl border border-border shadow-lg text-[#0B2C5E] space-y-4">
+              <div className="min-h-[120px] max-h-[220px] overflow-y-auto pr-1 text-xs leading-relaxed space-y-3">
+                <div className="bg-slate-50 p-3 rounded border border-slate-200 text-slate-500 font-medium">
+                  Hi Rajesh, I am your YONO DreamTwin Coach. Ask me about your health score, home loan down payment, or prepaying car loans.
+                </div>
                 {chatResponse && (
-                  <div className="bg-cyan/10 p-3 rounded-lg border border-cyan/20 text-xs text-slate-100 leading-relaxed">
+                  <div className="bg-cyan/10 p-3 rounded border border-cyan/20 text-[#0B2C5E] font-semibold">
                     {chatResponse}
                   </div>
                 )}
-
                 {chatLoading && (
-                  <div className="flex items-center gap-2 text-xs text-slate-500 pl-1">
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" /> Thinking...
+                  <div className="flex items-center gap-2 text-slate-400 pl-1">
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" /> Fetching twin state...
                   </div>
                 )}
               </div>
-            </div>
 
-            {/* Input field */}
-            <form onSubmit={handleChatSubmit} className="mt-4 pt-4 border-t border-border flex gap-2">
-              <input
-                type="text"
-                value={chatQuery}
-                onChange={(e) => setChatQuery(e.target.value)}
-                placeholder="Ask e.g., How is my health score?"
-                className="flex-1 bg-slate-950 border border-border focus:border-cyan rounded-lg p-2.5 text-xs outline-none text-white focus:ring-1 focus:ring-cyan"
-              />
-              <button
-                type="submit"
-                disabled={chatLoading || !chatQuery.trim()}
-                className="bg-cyan text-slate-950 p-2.5 rounded-lg hover:bg-cyan/85 cursor-pointer disabled:opacity-40"
-              >
-                <Send className="w-4 h-4" />
-              </button>
-            </form>
-          </div>
-
-          {/* Ledger logs */}
-          <div className="lg:col-span-7 bg-card border border-border rounded-xl p-6 shadow-lg flex flex-col justify-between min-h-[380px]">
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <History className="w-4.5 h-4.5 text-cyan" /> Ledger & Approvals
-                </h3>
-              </div>
-
-              {/* Transactions list */}
-              <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
-                {/* Show recent approvals if any */}
-                {approvals.map((app) => (
-                  <div key={app.id} className="bg-slate-950 p-2.5 rounded-lg border border-border flex items-center justify-between text-xs">
-                    <div>
-                      <span className="text-[10px] text-cyan font-bold tracking-widest uppercase block">Approval Decision Logged</span>
-                      <span className="text-slate-400 font-semibold">{app.recommendationType.toUpperCase()} action: {app.action}</span>
-                    </div>
-                    <span className="text-[9px] text-slate-500">{new Date(app.timestamp).toLocaleTimeString()}</span>
-                  </div>
-                ))}
-
-                {/* Show recent transactions */}
-                {transactions.slice(0, 5).map((tx) => (
-                  <div key={tx.id} className="p-2.5 bg-slate-950/30 rounded-lg border border-border/40 flex justify-between items-center text-xs">
-                    <div>
-                      <span className="font-medium text-slate-200 block truncate max-w-[200px]">{tx.description}</span>
-                      <span className="text-[9px] text-slate-500">{tx.date} • {tx.category}</span>
-                    </div>
-                    <span className={`font-bold ${tx.type === "income" ? "text-emerald-400" : "text-slate-400"}`}>
-                      {tx.type === "income" ? "+" : "-"}{formatINR(tx.amount)}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            
-            <div className="text-[10px] text-slate-500 text-center pt-4 border-t border-border mt-4">
-              Showing last 5 active logs. All updates synchronized with process.cwd() / db.json
+              <form onSubmit={handleChatSubmit} className="pt-4 border-t border-slate-100 flex gap-2">
+                <input
+                  type="text"
+                  value={chatQuery}
+                  onChange={(e) => setChatQuery(e.target.value)}
+                  placeholder="E.g., How is my overall financial health?"
+                  className="flex-1 bg-slate-50 border border-slate-200 focus:border-cyan rounded-lg p-3 text-xs outline-none text-[#0B2C5E] focus:ring-1 focus:ring-cyan"
+                />
+                <button
+                  type="submit"
+                  disabled={chatLoading || !chatQuery.trim()}
+                  className="bg-cyan hover:bg-cyan/95 text-background px-4 rounded-lg cursor-pointer disabled:opacity-40"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              </form>
             </div>
           </div>
-
         </section>
 
-      </main>
+      </div>
+
+      {/* PERSISTENT DEMO MODE BANNER */}
+      <footer className="bg-slate-950 border-t border-border/10 py-3 text-center fixed bottom-0 left-0 right-0 z-50 text-[10px] text-slate-400 tracking-wide select-none">
+        Demo Mode · Persona: Rajesh Kumar · Viewing pre-seeded 24-month dataset · Opportunity trigger: HOME_READINESS active
+      </footer>
 
       {/* Compliance Drawer Side Panel */}
       <ExplainabilityDrawer

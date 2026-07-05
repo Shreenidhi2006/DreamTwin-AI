@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import * as db from "@/lib/db";
 import { evaluateTriggers } from "@/lib/triggers";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const userId = "user_rajesh"; // Seeded persona
+    const { searchParams } = new URL(request.url);
+    const userId = searchParams.get("userId") || "user_rajesh";
     const user = await db.getUser(userId, userId);
     const twin = await db.getTwin(userId, userId);
     const goals = await db.getGoals(userId, userId);
@@ -24,8 +25,6 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const userId = "user_rajesh";
-    
     // Parse request body if available
     let body: any = {};
     try {
@@ -35,7 +34,8 @@ export async function POST(request: Request) {
     }
 
     const { action, description, amount, category } = body;
-
+    const userId = body.userId || "user_rajesh";
+    
     if (action === "add_transaction") {
       // 1. Insert transaction via single data-access layer
       await db.addTransaction(userId, userId, {
